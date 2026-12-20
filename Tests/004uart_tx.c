@@ -33,7 +33,7 @@ void USART2_GPIOInit(void) {
     usart_gpios.pGPIOx = GPIOA;
     usart_gpios.GPIO_PinConfig.PinMode = GPIO_MODE_ALTFN;
     usart_gpios.GPIO_PinConfig.PinOPType = GPIO_OTYPE_PP;
-    usart_gpios.GPIO_PinConfig.PinSpeed = GPIO_OSPEED_H;
+    usart_gpios.GPIO_PinConfig.PinOSpeed = GPIO_OSPEED_H;
     usart_gpios.GPIO_PinConfig.PinAltFunction = 7;
 
     // USART2 TX (PA2) - Pull-up enabled so line idles high cleanly
@@ -57,7 +57,7 @@ void GPIO_ButtonInit(void) {
     GPIOBtn.pGPIOx = GPIOA;
     GPIOBtn.GPIO_PinConfig.PinNumber = GPIO_PIN_0;
     GPIOBtn.GPIO_PinConfig.PinMode = GPIO_MODE_INPUT;
-    GPIOBtn.GPIO_PinConfig.PinSpeed = GPIO_OSPEED_H;
+    GPIOBtn.GPIO_PinConfig.PinOSpeed = GPIO_OSPEED_H;
     GPIOBtn.GPIO_PinConfig.PinPuPdControl = GPIO_PUPD_PD; // Internal pull-down
     GPIO_Init(&GPIOBtn);
 
@@ -65,7 +65,7 @@ void GPIO_ButtonInit(void) {
     GpioLed.pGPIOx = GPIOD;
     GpioLed.GPIO_PinConfig.PinNumber = GPIO_PIN_12;
     GpioLed.GPIO_PinConfig.PinMode = GPIO_MODE_OUTPUT;
-    GpioLed.GPIO_PinConfig.PinSpeed = GPIO_OSPEED_H;
+    GpioLed.GPIO_PinConfig.PinOSpeed = GPIO_OSPEED_H;
     GpioLed.GPIO_PinConfig.PinOPType = GPIO_OTYPE_PP; // Push-pull for clear ON/OFF
     GpioLed.GPIO_PinConfig.PinPuPdControl = GPIO_PUPD_NONE;
     GPIO_Init(&GpioLed);

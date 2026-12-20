@@ -65,7 +65,7 @@ void SPI2_GPIOInits(void)
 	SPIPins.GPIO_PinConfig.PinAltFunction = GPIO_ALTFN_MODE_5;
 	SPIPins.GPIO_PinConfig.PinOPType = GPIO_OTYPE_PP;
 	SPIPins.GPIO_PinConfig.PinPuPdControl = GPIO_PUPD_NONE;
-	SPIPins.GPIO_PinConfig.PinSpeed = GPIO_OSPEED_H;
+	SPIPins.GPIO_PinConfig.PinOSpeed = GPIO_OSPEED_H;
 
 	//SCLK
 	SPIPins.GPIO_PinConfig.PinNumber = GPIO_PIN_13;
@@ -113,7 +113,7 @@ void GPIO_ButtonInit1(void)
 	GPIOBtn.pGPIOx = GPIOA;
 	GPIOBtn.GPIO_PinConfig.PinNumber 		= GPIO_PIN_0;
 	GPIOBtn.GPIO_PinConfig.PinMode 			= GPIO_MODE_INPUT;
-	GPIOBtn.GPIO_PinConfig.PinSpeed 		= GPIO_OSPEED_H;
+	GPIOBtn.GPIO_PinConfig.PinOSpeed 		= GPIO_OSPEED_H;
 	GPIOBtn.GPIO_PinConfig.PinPuPdControl 	= GPIO_PUPD_NONE;
 
 	GPIO_Init(&GPIOBtn);
@@ -122,7 +122,7 @@ void GPIO_ButtonInit1(void)
 	GpioLed.pGPIOx = GPIOD;
 	GpioLed.GPIO_PinConfig.PinNumber 		= GPIO_PIN_12;
 	GpioLed.GPIO_PinConfig.PinMode 			= GPIO_MODE_OUTPUT;
-	GpioLed.GPIO_PinConfig.PinSpeed 		= GPIO_OSPEED_H;
+	GpioLed.GPIO_PinConfig.PinOSpeed 		= GPIO_OSPEED_H;
 	GpioLed.GPIO_PinConfig.PinOPType 		= GPIO_OTYPE_OD;
 	GpioLed.GPIO_PinConfig.PinPuPdControl 	= GPIO_PUPD_NONE;
 

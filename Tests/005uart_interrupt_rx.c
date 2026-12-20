@@ -34,7 +34,7 @@ void USART_GPIO_Init() {
 	GpioRxTx.GPIO_PinConfig.PinMode = GPIO_MODE_ALTFN;
 	GpioRxTx.GPIO_PinConfig.PinOPType = GPIO_OTYPE_PP;
 	GpioRxTx.GPIO_PinConfig.PinPuPdControl= GPIO_PUPD_PU; // should be in high impedence state
-	GpioRxTx.GPIO_PinConfig.PinSpeed= GPIO_OSPEED_H;
+	GpioRxTx.GPIO_PinConfig.PinOSpeed= GPIO_OSPEED_H;
 	GpioRxTx.GPIO_PinConfig.PinAltFunction = GPIO_ALTFN_MODE_7;
 
 	GPIO_PeriClockControl(GPIOB, ENABLE);
@@ -55,7 +55,7 @@ void GPIO_BTN_LED_Init() {
 	GpioLed.GPIO_PinConfig.PinNumber = GPIO_PIN_5;
 	GpioLed.GPIO_PinConfig.PinMode = GPIO_MODE_OUTPUT;
 	GpioLed.GPIO_PinConfig.PinOPType = GPIO_OTYPE_PP;
-	GpioLed.GPIO_PinConfig.PinSpeed = GPIO_OSPEED_H;
+	GpioLed.GPIO_PinConfig.PinOSpeed = GPIO_OSPEED_H;
 	GpioLed.GPIO_PinConfig.PinPuPdControl = GPIO_PUPD_NONE;
 	GPIO_Init(&GpioLed);
 

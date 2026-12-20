@@ -20,7 +20,7 @@ void button_led(void) {
 	GpioLed.GPIO_PinConfig.PinNumber = GPIO_PIN_12;
 	GpioLed.GPIO_PinConfig.PinMode = GPIO_MODE_OUTPUT;
 	GpioLed.GPIO_PinConfig.PinOPType = GPIO_OTYPE_PP;
-	GpioLed.GPIO_PinConfig.PinSpeed = GPIO_OSPEED_L;
+	GpioLed.GPIO_PinConfig.PinOSpeed = GPIO_OSPEED_L;
 	GpioLed.GPIO_PinConfig.PinPuPdControl = GPIO_PUPD_NONE;
 
 	GPIO_PeriClockControl(GPIOD, ENABLE);

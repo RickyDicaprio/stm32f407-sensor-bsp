@@ -1,3 +1,4 @@
 int main() {
-	usart_interrupt_rx();
+	i2c_msg_tx();
+	while(1);
 }

@@ -16,7 +16,6 @@ void spi2_init() {
 
 	SPI_PeriClockControl(SPI2, ENABLE);
 
-
 	SPIx_Handle_t SPI2Handle;
 
 	SPI2Handle.pSPIx = SPI2;
@@ -41,7 +40,7 @@ void spi2_gpio_init() {
 	GPIOHandle.pGPIOx = GPIOB;
 	GPIOHandle.GPIO_PinConfig.PinMode = GPIO_MODE_ALTFN;
 	GPIOHandle.GPIO_PinConfig.PinOPType = GPIO_OTYPE_PP;
-	GPIOHandle.GPIO_PinConfig.PinSpeed = GPIO_OSPEED_H;
+	GPIOHandle.GPIO_PinConfig.PinOSpeed = GPIO_OSPEED_H;
 	GPIOHandle.GPIO_PinConfig.PinPuPdControl = GPIO_PUPD_NONE;
 	GPIOHandle.GPIO_PinConfig.PinAltFunction = GPIO_ALTFN_MODE_5;
 

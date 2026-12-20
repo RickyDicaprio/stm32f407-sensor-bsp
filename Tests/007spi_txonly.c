@@ -40,7 +40,7 @@ void spi2_gpio_init_R4(void) {
     GPIOHandle.pGPIOx = GPIOB;
     GPIOHandle.GPIO_PinConfig.PinMode        = GPIO_MODE_ALTFN;
     GPIOHandle.GPIO_PinConfig.PinOPType      = GPIO_OTYPE_PP;
-    GPIOHandle.GPIO_PinConfig.PinSpeed       = GPIO_OSPEED_H;
+    GPIOHandle.GPIO_PinConfig.PinOSpeed       = GPIO_OSPEED_H;
     GPIOHandle.GPIO_PinConfig.PinPuPdControl = GPIO_PUPD_NONE;
     GPIOHandle.GPIO_PinConfig.PinAltFunction = GPIO_ALTFN_MODE_5;
 
@@ -68,7 +68,7 @@ void GPIO_ButtonInit_R4(void) {
     GPIOBtn.pGPIOx = GPIOA;
     GPIOBtn.GPIO_PinConfig.PinNumber = GPIO_PIN_0;
     GPIOBtn.GPIO_PinConfig.PinMode = GPIO_MODE_INPUT;
-    GPIOBtn.GPIO_PinConfig.PinSpeed = GPIO_OSPEED_H;
+    GPIOBtn.GPIO_PinConfig.PinOSpeed = GPIO_OSPEED_H;
     GPIOBtn.GPIO_PinConfig.PinPuPdControl = GPIO_PUPD_PD; // Internal pull-down
     GPIO_Init(&GPIOBtn);
 
@@ -76,7 +76,7 @@ void GPIO_ButtonInit_R4(void) {
     GpioLed.pGPIOx = GPIOD;
     GpioLed.GPIO_PinConfig.PinNumber = GPIO_PIN_12;
     GpioLed.GPIO_PinConfig.PinMode = GPIO_MODE_OUTPUT;
-    GpioLed.GPIO_PinConfig.PinSpeed = GPIO_OSPEED_H;
+    GpioLed.GPIO_PinConfig.PinOSpeed = GPIO_OSPEED_H;
     GpioLed.GPIO_PinConfig.PinOPType = GPIO_OTYPE_PP; // Push-pull for clear ON/OFF
     GpioLed.GPIO_PinConfig.PinPuPdControl = GPIO_PUPD_NONE;
     GPIO_Init(&GpioLed);

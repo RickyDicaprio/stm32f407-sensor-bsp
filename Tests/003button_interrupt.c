@@ -24,7 +24,7 @@ void button_interrupt(void) {
     GpioBtn.pGPIOx = GPIOD;
     GpioBtn.GPIO_PinConfig.PinNumber = GPIO_PIN_3;
     GpioBtn.GPIO_PinConfig.PinMode = GPIO_MODE_IT_FT;       // Falling edge (3.3V -> 0V upon press)
-    GpioBtn.GPIO_PinConfig.PinSpeed = GPIO_OSPEED_H;
+    GpioBtn.GPIO_PinConfig.PinOSpeed = GPIO_OSPEED_H;
     GpioBtn.GPIO_PinConfig.PinPuPdControl = GPIO_PUPD_PU;   // Pull-up keeps idle at 3.3V
     GPIO_Init(&GpioBtn);
 
@@ -33,7 +33,7 @@ void button_interrupt(void) {
     GpioLed.GPIO_PinConfig.PinNumber = GPIO_PIN_1;
     GpioLed.GPIO_PinConfig.PinMode = GPIO_MODE_OUTPUT;
     GpioLed.GPIO_PinConfig.PinOPType = GPIO_OTYPE_PP;
-    GpioLed.GPIO_PinConfig.PinSpeed = GPIO_OSPEED_L;
+    GpioLed.GPIO_PinConfig.PinOSpeed = GPIO_OSPEED_L;
     GpioLed.GPIO_PinConfig.PinPuPdControl = GPIO_PUPD_NONE;
     GPIO_Init(&GpioLed);
 
