@@ -12,12 +12,12 @@
 
 extern void i2c_msg_tx();
 
-u8 someData[] = "Hi Aanya";
+u8 someData[] = "Hello World";
 __IO u8 transmitData = 0;
 
-I2Cx_Handle_t i2c1_handle;
+I2Cx_Handle_t i2c1_handle_tx;
 
-void I2C1_GPIOInit(){
+void I2C1_GPIOInitTx(){
 
 	GPIO_Handle_t i2c1_gpio;
 	memset(&i2c1_gpio, 0, sizeof(i2c1_gpio));
@@ -39,20 +39,20 @@ void I2C1_GPIOInit(){
 
 }
 
-void I2C1_Init() {
+void I2C1_InitTx() {
 
-	i2c1_handle.pI2Cx = I2C1;
-	i2c1_handle.I2Cx_Config.SCLSpeed = I2C_SPEED_SM;
-	i2c1_handle.I2Cx_Config.AddrMode = I2C_ADDR_MODE_7;
-	i2c1_handle.I2Cx_Config.DeviceAddr = 0x61;
-	i2c1_handle.I2Cx_Config.ACKControl = I2C_ACK_E;
-	i2c1_handle.I2Cx_Config.FMDutyCycle = I2C_FM_DUTY_2;
+	i2c1_handle_tx.pI2Cx = I2C1;
+	i2c1_handle_tx.I2Cx_Config.SCLSpeed = I2C_SPEED_SM;
+	i2c1_handle_tx.I2Cx_Config.AddrMode = I2C_ADDR_MODE_7;
+	i2c1_handle_tx.I2Cx_Config.DeviceAddr = 0x61;
+	i2c1_handle_tx.I2Cx_Config.ACKControl = I2C_ACK_E;
+	i2c1_handle_tx.I2Cx_Config.FMDutyCycle = I2C_FM_DUTY_2;
 
-	I2C_PeriClockControl(i2c1_handle.pI2Cx, ENABLE);
-	I2C_Init(&i2c1_handle);
+	I2C_PeriClockControl(i2c1_handle_tx.pI2Cx, ENABLE);
+	I2C_Init(&i2c1_handle_tx);
 }
 
-void GPIO_ButtonPD9Init() {
+void GPIO_ButtonPD9InitTx() {
 	// PD9 will be configured as button interrupt
 
 	GPIO_Handle_t GpioBtn;
@@ -69,17 +69,17 @@ void GPIO_ButtonPD9Init() {
 	GPIO_IRQEnOrDi(IRQ_NO_EXTI9_5, ENABLE);
 }
 
-void EXTI9_5_IRQHandler(void) {
-	GPIO_ISRHandling(GPIO_PIN_9);
-	transmitData = 1;
-}
+//void EXTI9_5_IRQHandler(void) {
+//	GPIO_ISRHandling(GPIO_PIN_9);
+//	transmitData = 1;
+//}
 
 void i2c_msg_tx() {
-	GPIO_ButtonPD9Init();
+	GPIO_ButtonPD9InitTx();
 
-	I2C1_GPIOInit();
+	I2C1_GPIOInitTx();
 
-	I2C1_Init();
+	I2C1_InitTx();
 
 	// Enabling the Peripheral is done in the I2C_Init API
 	while(1) {
@@ -87,7 +87,7 @@ void i2c_msg_tx() {
 		for(__IO u32 i = 0; i < 400000; i++); // for button de-bounce
 		transmitData = 0;
 
-		I2C_MasterSendData(&i2c1_handle, someData, strlen((char*)someData), 0x68);
+		I2C_MasterSendData(&i2c1_handle_tx, someData, strlen((char*)someData), 0x68, I2C_NO_REP_START);
 	}
 }
 
