@@ -76,25 +76,25 @@ void GPIO_ButtonPD9InitRx() {
 
 
 
-void EXTI9_5_IRQHandler(void) {
+//void EXTI9_5_IRQHandler(void) {
 //	GPIO_ISRHandling(GPIO_PIN_9);
-//	for(__IO u32 i = 0; i < 400000; i++);
+////	for(__IO u32 i = 0; i < 400000; i++);
 //	receiveData = 1;
+//
+//
+//	I2C_MasterSendData(&i2c1_handle_rx, (u8*)length, strlen(length), 0x68, I2C_REP_START);
+//	I2C_MasterReceiveData(&i2c1_handle_rx, (u8*)&len, sizeof(len), 0x68, I2C_REP_START);
+//
+//	printf("Length of the data: %d\n", len);
+//
+//	I2C_MasterSendData(&i2c1_handle_rx, (u8*)data, strlen(data), 0x68, I2C_REP_START);
+//	I2C_MasterReceiveData(&i2c1_handle_rx, (u8*)rxBuffer, len, 0x68, I2C_NO_REP_START);
+//
+//	rxBuffer[len] = '\0';
+//
+//	printf("Received Data: %s\n", rxBuffer);
+//}
 
-
-	I2C_MasterSendData(&i2c1_handle_rx, (u8*)length, strlen(length), 0x68, I2C_REP_START);
-	I2C_MasterReceiveData(&i2c1_handle_rx, (u8*)&len, sizeof(len), 0x68, I2C_REP_START);
-
-	printf("Length of the data: %d\n", len);
-
-	I2C_MasterSendData(&i2c1_handle_rx, (u8*)data, strlen(data), 0x68, I2C_REP_START);
-	I2C_MasterReceiveData(&i2c1_handle_rx, (u8*)rxBuffer, len, 0x68, I2C_NO_REP_START);
-
-	rxBuffer[len] = '\0';
-
-	printf("Received Data: %s\n", rxBuffer);
-	GPIO_ISRHandling(GPIO_PIN_9);
-}
 
 
 
@@ -110,16 +110,15 @@ void i2c_msg_rcv(void) {
 //		while(!receiveData);
 //		for(__IO u32 i = 0; i < 400000; i++);
 //		receiveData = 0;
-//
-//		setvbuf(stdout, NULL, _IONBF, 0);
+
 //		I2C_MasterSendData(&i2c1_handle_rx, (u8*)length, strlen(length), 0x68, I2C_REP_START);
 //		I2C_MasterReceiveData(&i2c1_handle_rx, (u8*)&len, sizeof(len), 0x68, I2C_REP_START);
 //
 //		printf("Length of the data: %d\n", len);
-////
-////		while(!receiveData);
-////		for(__IO u32 i = 0; i < 400000; i++);
-////		receiveData = 0;
+//
+//		while(!receiveData);
+//		for(__IO u32 i = 0; i < 400000; i++);
+//		receiveData = 0;
 //
 //		I2C_MasterSendData(&i2c1_handle_rx, (u8*)data, strlen(data), 0x68, I2C_REP_START);
 //		I2C_MasterReceiveData(&i2c1_handle_rx, (u8*)rxBuffer, len, 0x68, I2C_NO_REP_START);
