@@ -16,7 +16,6 @@
 #define u8 		uint8_t
 #define u16 	uint16_t
 #define u32 	uint32_t
-#define u64 	uint64_t
 
 
 
@@ -266,6 +265,24 @@ typedef struct {
 } SPIx_TypeDef;
 
 
+/*
+ *	Structural Definition of I2Cx Peripheral
+ */
+
+typedef struct {
+	__IO u32 CR1;
+	__IO u32 CR2;
+	__IO u32 OAR1;
+	__IO u32 OAR2;
+	__IO u32 DR;
+	__IO u32 SR1;
+	__IO u32 SR2;
+	__IO u32 CCR;
+	__IO u32 TRISE;
+	__IO u32 FLTR;
+} I2Cx_TypeDef;
+
+
 
 /*
  *	Structural Definition of NVIC
@@ -315,6 +332,10 @@ typedef struct {
 #define SPI4	((SPIx_TypeDef *) SPI4_BASE)
 #define SPI5	((SPIx_TypeDef *) SPI5_BASE)
 #define SPI6	((SPIx_TypeDef *) SPI6_BASE)
+
+#define I2C1	((I2Cx_TypeDef *) I2C1_BASE)
+#define I2C2	((I2Cx_TypeDef *) I2C2_BASE)
+#define I2C3	((I2Cx_TypeDef *) I2C3_BASE)
 
 
 #define NVIC	((NVIC_TypeDef *) NVIC_BASE)
@@ -422,7 +443,7 @@ typedef struct {
  *  GPIOx Reset macros
  */
 
-#define GPIOA_RST()				do { (RCC->AHB1RSTR |= (1 << 0)); (RCC->AHB1RSTR &= ~(1 << 0)); } while(0)    // seding a high to low signal to reset
+#define GPIOA_RST()				do { (RCC->AHB1RSTR |= (1 << 0)); (RCC->AHB1RSTR &= ~(1 << 0));	} while(0)    // seding a high to low signal to reset
 #define GPIOB_RST()				do { (RCC->AHB1RSTR |= (1 << 1)); (RCC->AHB1RSTR &= ~(1 << 1)); } while(0)
 #define GPIOC_RST()				do { (RCC->AHB1RSTR |= (1 << 2)); (RCC->AHB1RSTR &= ~(1 << 2)); } while(0)
 #define GPIOD_RST()				do { (RCC->AHB1RSTR |= (1 << 3)); (RCC->AHB1RSTR &= ~(1 << 3)); } while(0)
@@ -446,10 +467,18 @@ typedef struct {
  *  SPIx Reset Macros
  */
 
-#define SPI1_RST()				do { (RCC->APB2RSTR |= (1 << 12)); (RCC->APB2RSTR &= ~(1 << 12));   	} while(0)
-#define SPI2_RST()				do { (RCC->APB1RSTR |= (1 << 14)); (RCC->APB1RSTR &= ~(1 << 14)); 	} while(0)
-#define SPI3_RST()				do { (RCC->APB1RSTR |= (1 << 15)); (RCC->APB1RSTR &= ~(1 << 15)); 	} while(0)
+#define SPI1_RST()				do { (RCC->APB2RSTR |= (1 << 12)); (RCC->APB2RSTR &= ~(1 << 12)); } while(0)
+#define SPI2_RST()				do { (RCC->APB1RSTR |= (1 << 14)); (RCC->APB1RSTR &= ~(1 << 14)); } while(0)
+#define SPI3_RST()				do { (RCC->APB1RSTR |= (1 << 15)); (RCC->APB1RSTR &= ~(1 << 15)); } while(0)
 
+/*
+ * I2C Reset Macros
+ */
+
+
+#define I2C1_RST()				do { (RCC->APB1RSTR |= (1 << 21)); (RCC->APB1RSTR &= ~(1 << 21)); } while(0);
+#define I2C2_RST()				do { (RCC->APB1RSTR |= (1 << 22)); (RCC->APB1RSTR &= ~(1 << 22)); } while(0);
+#define I2C3_RST()				do { (RCC->APB1RSTR |= (1 << 23)); (RCC->APB1RSTR &= ~(1 << 23)); } while(0);
 
 
 
@@ -510,12 +539,15 @@ typedef struct {
  *  I2C IRQ Numbers
  */
 
-
+#define	IRQ_NO_I2C1_EV			31
+#define	IRQ_NO_I2C1_ER			32
+#define	IRQ_NO_I2C2_EV			33
+#define	IRQ_NO_I2C2_ER			34
+#define	IRQ_NO_I2C3_EV			72
+#define	IRQ_NO_I2C3_ER			73
 /*
  *  IRQ Priorities
  */
-
-
 #define NVIC_IRQ_PRI_0 			0
 #define NVIC_IRQ_PRI_1 			1
 #define NVIC_IRQ_PRI_2 			2
@@ -650,6 +682,56 @@ typedef struct {
 #define SPI_CR2_TXEIE			7
 
 
+/************************************* Bit Position Definations of I2C Peripheral ************************************/
+
+#define I2C_CR1_PE				0
+#define I2C_CR1_SMBUS			1
+#define I2C_CR1_SMBTYPE			3
+#define I2C_CR1_ENARP			4
+#define I2C_CR1_ENPEC			5
+#define I2C_CR1_ENGC			6
+#define I2C_CR1_NOSTRETCH		7
+#define I2C_CR1_START			8
+#define I2C_CR1_STOP			9
+#define I2C_CR1_ACK				10
+#define I2C_CR1_POS				11
+#define I2C_CR1_PEC				12
+#define I2C_CR1_ALERT			13
+#define I2C_CR1_SWRST			15
+
+
+#define I2C_CR2_FREQ			0
+#define I2C_CR2_ITERREN			8
+#define I2C_CR2_ITEVTEN			9
+#define I2C_CR2_ITBUFEN			10
+#define I2C_CR2_DMAEN			11
+#define I2C_CR2_LAST			12
+
+
+#define I2C_SR1_SB				0
+#define I2C_SR1_ADDR			1
+#define I2C_SR1_BTF				2
+#define I2C_SR1_ADD10			3
+#define I2C_SR1_STOPF			4
+#define I2C_SR1_RXNE			6
+#define I2C_SR1_TXE				7
+#define I2C_SR1_BERR			8
+#define I2C_SR1_ARLO			9
+#define I2C_SR1_AF				10
+#define I2C_SR1_OVR				11
+#define I2C_SR1_PECERR			12
+#define I2C_SR1_TIMEOUT			14
+#define I2C_SR1_SMBALERT		15
+
+
+#define I2C_SR2_MSL				0
+#define I2C_SR2_BUSY			1
+#define I2C_SR2_TRA				2
+#define I2C_SR2_GENCALL			4
+#define I2C_SR2_SMBDEFAULT		5
+#define I2C_SR2_SMBHOST			6
+#define I2C_SR2_DUALF			7
+#define I2C_SR2_PEC				8
 
 
 
