@@ -7,7 +7,7 @@ This is a Bare-Metal, register level Board Support Package for the **STM32F407G-
 ## Status
 
 - [x] GPIO Driver
-- [x] SPI Drivers
+- [x] SPI Driver
 - [x] USART Driver
 - [x] I2C Driver
 - [ ] BME280 sensor layer
@@ -19,18 +19,73 @@ This is a Bare-Metal, register level Board Support Package for the **STM32F407G-
 | Item | Purpose |
 |---|---|
 | STM32F407G-DISC1 | Target board |
-| BME280 breakout | Temperature / humidity sensor
-| USB-to-TTL adapter | UART output on PC 
-| TXB0108 Logic Level Coverter |  Low to High transmission safety
+| BME280 breakout | Temperature / humidity sensor |
+| USB-to-TTL adapter | UART output on PC |
+| TXB0108 Logic Level Converter |  Low to High transmission safety |
 
 
 
 
+## Design approach
+- Register level programming, without HAL.
+- One driver for each peripheral
+- Each driver is tested on board.
+
+```mermaid
+flochart TD 
+    A[Application and Tests] --> B[BME280 Layer]
+    B --> C[I2C / SPI drivers]
+    A --> D[GPIO / USART drivers]
+    C --> E[STM32F407 registers]
+    D --> E
+```
+
+## Projet Structure
+```text
+.
+├── Drivers/
+│   ├── Inc/     # Driver and device header files
+│   └── Src/     # Driver source files
+├── Src/         # main.c and syscalls.c
+├── Startup/     # Startup assembly code
+├── Tests/       # Test programs for the drivers
+├── STM32F407VGTX_FLASH.ld
+└── STM32F407VGTX_RAM.ld
+```
+
+## Tests
+
+| File | What it tests |
+|---|---|
+| 001toggle_led.c | LED toggle |
+| 002button_led.c | Button controls LED |
+| 003button_it.c | Button interrupt |
+| 004uart_tx.c | UART transmit |
+| 005uart_rx_it.c | UART receive with interrupt |
+| 006spi_tx.c, 007spi_tx.c | SPI transmit |
+| 008spi_cmd_handling.c | SPI command handling |
+| 009spi_msg_rcv_it.c | SPI receive with interrupt |
+| 010i2c_msg_tx.c | I2C master transmit |
+| 011i2c_msg_rcv.c | I2C master receive |
+| 012i2c_msg_rcv_it.c | I2C receive with interrupt |
+| 013i2c_slave_tx.c | I2C slave transmit |
 
 
-## Subsections to add
-- Design approach
-- Projet structure
-- Build and Flashing Instructions
-- References Section
+## Build and Flashing Instructions
+
+1. Clone the repository.
+2. In STM32CubeIDE, choose **File > Import > Existing Projects into Workspace**.
+3. Include only one file with `main()` in the build. Exclude the others.
+4. Build with **Project > Build Project**.
+5. Connect the board by USB and click **Run** to flash it.
+
+
+## References Section
+
+- RM0090: STM32F407 Reference Manual
+- PM0214: STM32 Cortex-M4 Programming Manual
+- STM32F407VG Datasheet
+- UM1472: STM32F4 Discovery Board User Manual
+- MB997: STM32F407G-DISC1 Board Schematic
+- Bosch BME280 Datasheet
 
