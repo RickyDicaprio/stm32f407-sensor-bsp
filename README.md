@@ -32,11 +32,11 @@ This is a Bare-Metal, register level Board Support Package for the **STM32F407G-
 - Each driver is tested on board.
 
 ```mermaid
-flowchart TD 
-    A[Application and Tests] --> B[BME280 Layer]
-    B --> C[I2C / SPI drivers]
-    A --> D[GPIO / USART drivers]
-    C --> E[STM32F407 registers]
+flowchart TD
+    A["Application<br/>and Tests"] --> B["BME280<br/>Layer"]
+    B --> C["I2C / SPI<br/>drivers"]
+    A --> D["GPIO / USART<br/>drivers"]
+    C --> E["STM32F407<br/>registers"]
     D --> E
 ```
 
