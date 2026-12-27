@@ -11,13 +11,33 @@
 
 #include "stm32f407xx.h"
 
-// Returns the APB1 value
+/* *****************************************************************************************
+ *                               APIs supported by this driver                             *
+ *******************************************************************************************/
+
+/*
+ * *******************************************************Clock Frequency Retrieval APIs******************************************************
+ */
+
+/**
+ * @fn          - RCC_GetPCLK1Value
+ * @brief       - Calculates and returns the current APB1 peripheral clock frequency (PCLK1)
+ * @return      - APB1 clock frequency in Hz
+ */
 u32 RCC_GetPCLK1Value(void);
 
-// Returns the APB2 value
+/**
+ * @fn          - RCC_GetPCLK2Value
+ * @brief       - Calculates and returns the current APB2 peripheral clock frequency (PCLK2)
+ * @return      - APB2 clock frequency in Hz
+ */
 u32 RCC_GetPCLK2Value(void);
 
-// Returns the PLL Clock Output
+/**
+ * @fn          - RCC_GetPLLOutputClock
+ * @brief       - Calculates and returns the current PLL output clock frequency
+ * @return      - PLL output clock frequency in Hz
+ */
 u32 RCC_GetPLLOutputClock(void);
 
 

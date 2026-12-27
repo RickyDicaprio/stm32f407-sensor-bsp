@@ -14,8 +14,8 @@ void USART2_Init(void) {
     USART_PeriClockControl(USART2, ENABLE);
 
     usart2_handle.pUSARTx = USART2;
-    usart2_handle.USARTx_Config.BaudRate = USART_BAUD_115200;
-    usart2_handle.USARTx_Config.HWFlowControl = USART_HWFLOWCTRL_NONE;
+    usart2_handle.USARTx_Config.BaudRate = USART_STD_BAUD_115200;
+    usart2_handle.USARTx_Config.HWFlowControl = USART_HW_FLOW_CTRL_NONE;
     usart2_handle.USARTx_Config.Mode = USART_MODE_TX;
     usart2_handle.USARTx_Config.NoOfStopBits = USART_STOPBITS_1;
     usart2_handle.USARTx_Config.WordLength = USART_WORDLEN_8;
@@ -34,7 +34,7 @@ void USART2_GPIOInit(void) {
     usart_gpios.GPIO_PinConfig.PinMode = GPIO_MODE_ALTFN;
     usart_gpios.GPIO_PinConfig.PinOPType = GPIO_OTYPE_PP;
     usart_gpios.GPIO_PinConfig.PinOSpeed = GPIO_OSPEED_H;
-    usart_gpios.GPIO_PinConfig.PinAltFunction = 7;
+    usart_gpios.GPIO_PinConfig.PinAltFunction = GPIO_ALTFN_MODE_7;
 
     // USART2 TX (PA2) - Pull-up enabled so line idles high cleanly
     usart_gpios.GPIO_PinConfig.PinNumber = GPIO_PIN_2;
@@ -80,27 +80,27 @@ void uartTesting(void) {
     USART2_GPIOInit();
     USART2_Init();
 
-    // Enable the USART peripheral (UE bit in CR1) if your driver has a separate enable function
-    USART_PeripheralEnable(USART2, ENABLE);
+    // Enable the USART peripheral (UE bit in CR1)
+    USART_PeripheralControl(USART2, ENABLE);
 
     while(1) {
-            // Wait till button is pressed (PA0 reads HIGH)
-            while(!GPIO_ReadInputPin(GPIOA, GPIO_PIN_0));
+        // Wait till button is pressed (PA0 reads HIGH)
+        while(!GPIO_ReadInputPin(GPIOA, GPIO_PIN_0));
 
-            // Turn ON Green LED (PD12) to confirm button detection
-            GPIO_WriteOuputPin(GPIOD, GPIO_PIN_12, SET);
+        // Turn ON Green LED (PD12) to confirm button detection
+        GPIO_WriteOutputPin(GPIOD, GPIO_PIN_12, SET);
 
-            // Debounce delay
-            delay();
+        // Debounce delay
+        delay();
 
-            // Transmit message over PA2
-            USART_SendData(&usart2_handle, (u8*)msg, strlen(msg));
+        // Transmit message over PA2
+        USART_SendData(&usart2_handle, (u8*)msg, strlen(msg));
 
-            // Wait until button is released
-            while(GPIO_ReadInputPin(GPIOA, GPIO_PIN_0));
-            delay();
+        // Wait until button is released
+        while(GPIO_ReadInputPin(GPIOA, GPIO_PIN_0));
+        delay();
 
-            // Turn OFF Green LED (PD12)
-            GPIO_WriteOuputPin(GPIOD, GPIO_PIN_12, CLEAR);
+        // Turn OFF Green LED (PD12)
+        GPIO_WriteOutputPin(GPIOD, GPIO_PIN_12, CLEAR);
     }
 }

@@ -39,10 +39,10 @@ void I2C1_GPIOInitRxIt() {
 	GPIO_PeriClockControl(i2c1_gpio.pGPIOx, ENABLE);
 
 	// PB6 -> SCL
-	i2c1_gpio.GPIO_PinConfig.PinNumber = GPIO_PIN_6;
+	i2c1_gpio.GPIO_PinConfig.PinNumber = GPIO_PIN_8;
 	GPIO_Init(&i2c1_gpio);
 	// PB7 -> SDA
-	i2c1_gpio.GPIO_PinConfig.PinNumber = GPIO_PIN_7;
+	i2c1_gpio.GPIO_PinConfig.PinNumber = GPIO_PIN_9;
 	GPIO_Init(&i2c1_gpio);
 }
 
@@ -79,15 +79,15 @@ void GPIO_ButtonPD9InitRxIt() {
 //	GPIO_ISRHandling(GPIO_PIN_9);
 //	transmitData_it = 1;
 //}
-//
-//
-//void I2C1_EV_IRQHandler() {
-//	I2C_EVNISRHandling(&i2c1_handle_rx_it);
-//}
-//
-//void I2C1_ER_IRQHandler() {
-//	I2C_ERRISRHandling(&i2c1_handle_rx_it);
-//}
+
+
+void I2C1_EV_IRQHandler() {
+	I2C_EVNISRHandling(&i2c1_handle_rx_it);
+}
+
+void I2C1_ER_IRQHandler() {
+	I2C_ERRISRHandling(&i2c1_handle_rx_it);
+}
 
 void i2c_msg_rcv_it(void) {
 	printf("Application is running\n");
@@ -121,22 +121,22 @@ void i2c_msg_rcv_it(void) {
 	}
 }
 
-//void I2C_ApplicationEventCallBack(I2Cx_Handle_t* pI2Cx_Handle, u8 EventName) {
-//	if(EventName == I2C_EV_TX_CMPLT) {
-//		printf("Tx complete\n");
-//	} else if(EventName == I2C_EV_RX_CMPLT) {
-//		printf("Rx is complete\n");
-//		rxCmplt = 1;
-//	} else if(EventName == I2C_ERR_AF) {
-//		printf("Error: Ack Failure\nReset the board\n");
-//
-//		pI2Cx_Handle->I2CState = I2C_FREE;
-//		pI2Cx_Handle->TxLen = 0;
-//		pI2Cx_Handle->pTxBuffer = NULL;
-//
-//		pI2Cx_Handle->pI2Cx->CR1 |= (1 << I2C_CR1_STOP);
-//	}
-//}
+void I2C_ApplicationEventCallBack(I2Cx_Handle_t* pI2Cx_Handle, u8 EventName) {
+	if(EventName == I2C_EV_TX_CMPLT) {
+		printf("Tx complete\n");
+	} else if(EventName == I2C_EV_RX_CMPLT) {
+		printf("Rx is complete\n");
+		rxCmplt = 1;
+	} else if(EventName == I2C_ERR_AF) {
+		printf("Error: Ack Failure\nReset the board\n");
+
+		pI2Cx_Handle->I2CState = I2C_FREE;
+		pI2Cx_Handle->TxLen = 0;
+		pI2Cx_Handle->pTxBuffer = NULL;
+
+		pI2Cx_Handle->pI2Cx->CR1 |= (1 << I2C_CR1_STOP);
+	}
+}
 
 
 

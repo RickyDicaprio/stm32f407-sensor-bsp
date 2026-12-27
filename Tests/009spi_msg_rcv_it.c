@@ -191,8 +191,6 @@ void spi_msg_rcv_it(void)
 
 		GPIO_IRQEnOrDi(IRQ_NO_EXTI9_5, ENABLE);
 	}
-
-	return 0;
 }
 
 /* Runs when a data byte is received from the peripheral over SPI */

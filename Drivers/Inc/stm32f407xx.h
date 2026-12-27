@@ -5,11 +5,11 @@
  *      Author: rajat
  */
 
-#include <stddef.h>
-#include <stdint.h>
-
 #ifndef STM32F407XX_H_
 #define STM32F407XX_H_
+
+#include <stddef.h>
+#include <stdint.h>
 
 #define __IO volatile
 
@@ -18,21 +18,44 @@
 #define u32 	uint32_t
 
 
-
-/************************************* Processor Specific Details ************************************/
-
 /*
- *  Base address of the NVIC
+ * ****************************************************Processor Specific Details****************************************************
  */
 
+/*
+ * Base address of the NVIC
+ */
 #define NVIC_BASE				0xE000E100UL
 
+/*
+ * Structural Definition of NVIC
+ */
+typedef struct {
+	__IO u32 ISER[8];
+	__IO u32 RESERVED[24];
+	__IO u32 ICER[8];
+	__IO u32 RESERVED1[24];
+	__IO u32 ISPR[8];
+	__IO u32 RESERVED2[24];
+	__IO u32 ICPR[8];
+	__IO u32 RESERVED3[24];
+	__IO u32 IABR[8];
+	__IO u32 RESERVED4[56];
+	__IO u32 IPR[60];
+	__IO u32 RESERVED5[644];
+	__IO u32 STIR;
+} NVIC_TypeDef;
 
+#define NVIC	((NVIC_TypeDef *) NVIC_BASE)
+
+
+/*
+ * ****************************************************Memory & Bus Base Addresses****************************************************
+ */
 
 /*
  * Base addresses of FLASH and SRAM memories
  */
-
 #define SRAM2_BASE   			0x2001C000UL
 #define SRAM1_BASE   			0x20000000UL
 #define ROM_BASE     			0x1FFF0000UL  	/* also known as system memory. */
@@ -41,7 +64,6 @@
 /*
  * APBx and AHBx Bus Peripheral base address
  */
-
 #define AHB3PERIPH_BASE			0xA0000000UL
 #define AHB2PERIPH_BASE			0x50000000UL
 #define AHB1PERIPH_BASE			0x40020000UL
@@ -51,13 +73,11 @@
 /*
  * AHB3 Peripherals Base Addresses
  */
-
 #define FSMC_CR_BASE 			AHB3PERIPH_BASE
 
 /*
  * AHB2 Peripherals Base Addresses
  */
-
 #define RNG 					(AHB2PERIPH_BASE + 0x60800UL)
 #define HASH					(AHB2PERIPH_BASE + 0x60400UL)
 #define CRYP					(AHB2PERIPH_BASE + 0x60000UL)
@@ -67,10 +87,9 @@
 /*
  * AHB1 Peripherals Base Addresses
  */
-
 #define USB_OTG_HS				(AHB1PERIPH_BASE + 0x20000UL)
 #define DMA2D					(AHB1PERIPH_BASE + 0xB000UL)
-#define ETHERNET_MAC			(AHB1PERIPH_BASE + 0x8000UL)	
+#define ETHERNET_MAC			(AHB1PERIPH_BASE + 0x8000UL)
 #define DMA2					(AHB1PERIPH_BASE + 0x6400UL)
 #define DMA1					(AHB1PERIPH_BASE + 0x6000UL)
 #define BKPSRAM					(AHB1PERIPH_BASE + 0x4000UL)
@@ -92,7 +111,6 @@
 /*
  * APB2 Peripherals Base Addresses
  */
-
 #define SPI6_BASE             	(APB2PERIPH_BASE + 0x5400UL)
 #define SPI5_BASE             	(APB2PERIPH_BASE + 0x5000UL)
 #define SAI1_BASE             	(APB2PERIPH_BASE + 0x5800UL)
@@ -112,9 +130,8 @@
 #define TIM1_BASE             	(APB2PERIPH_BASE + 0x0000UL)
 
 /*
- *  APB1 Peripherals Base Addresses
+ * APB1 Peripherals Base Addresses
  */
-
 #define DAC_BASE             	(APB1PERIPH_BASE + 0x7400UL)
 #define PWR_BASE             	(APB1PERIPH_BASE + 0x7000UL)
 #define CAN2_BASE            	(APB1PERIPH_BASE + 0x6800UL)
@@ -144,11 +161,13 @@
 #define TIM2_BASE            	(APB1PERIPH_BASE + 0x0000UL)
 
 
-
 /*
- *  Structural definition of GPIOx   ( Because these are memory-mapped )
+ * ****************************************************Peripheral Register Definitions****************************************************
  */
 
+/*
+ * Structural definition of GPIOx (Because these are memory-mapped)
+ */
 typedef struct {
 	__IO u32 MODER;
 	__IO u32 OTYPER;
@@ -161,13 +180,9 @@ typedef struct {
 	__IO u32 AFR[2]; /* [0] --> AFRL, [1] ---> AFRH */
 } GPIO_TypeDef;
 
-
-
-
-/* 
+/*
  * Reset & Clock Control registers structural definitions
  */
-
 typedef struct {
 	__IO u32 CR;
 	__IO u32 PLLCFGR;
@@ -201,13 +216,9 @@ typedef struct {
 	__IO u32 PLLI2SCFGR;
 } RCC_TypeDef;
 
-
-
 /*
  * EXTI registers structural definitions
  */
-
-
 typedef struct {
 	__IO u32 IMR;
 	__IO u32 EMR;
@@ -217,12 +228,9 @@ typedef struct {
 	__IO u32 PR;
 } EXTI_TypeDef;
 
-
-
 /*
  * SYSCFG registers structural definitions
  */
-
 typedef struct {
 	__IO u32 MEMRMP;
 	__IO u32 PMC;
@@ -231,27 +239,20 @@ typedef struct {
 	__IO u32 CMPCR;
 } SYSCFG_TypeDef;
 
-
-
 /*
- *	Structural Definition of USARTx Peripheral
+ * Structural Definition of USARTx Peripheral
  */
-
 typedef struct {
 	__IO u32 SR;
 	__IO u32 DR;
 	__IO u32 BRR;
 	__IO u32 CR[3];
 	__IO u32 GTPR;
-
 } USARTx_TypeDef;
 
-
-
 /*
- *	Structural Definition of USARTx Peripheral
+ * Structural Definition of SPIx Peripheral
  */
-
 typedef struct {
 	__IO u32 CR1;
 	__IO u32 CR2;
@@ -264,11 +265,9 @@ typedef struct {
 	__IO u32 I2SPR;
 } SPIx_TypeDef;
 
-
 /*
- *	Structural Definition of I2Cx Peripheral
+ * Structural Definition of I2Cx Peripheral
  */
-
 typedef struct {
 	__IO u32 CR1;
 	__IO u32 CR2;
@@ -283,30 +282,8 @@ typedef struct {
 } I2Cx_TypeDef;
 
 
-
 /*
- *	Structural Definition of NVIC
- */
-
-typedef struct {
-	__IO u32 ISER[8];
-	__IO u32 RESERVED[24];
-	__IO u32 ICER[8];
-	__IO u32 RESERVED1[24];
-	__IO u32 ISPR[8];
-	__IO u32 RESERVED2[24];
-	__IO u32 ICPR[8];
-	__IO u32 RESERVED3[24];
-	__IO u32 IABR[8];
-	__IO u32 RESERVED4[56];
-	__IO u32 IPR[60];
-	__IO u32 RESERVED5[644];
-	__IO u32 STIR;
-} NVIC_TypeDef;
-
-
-/*
- *  Addresses Type casted to structural definitions
+ * ****************************************************Peripheral Pointer Definitions****************************************************
  */
 
 #define GPIOA  	((GPIO_TypeDef *) GPIOA_BASE)
@@ -338,41 +315,36 @@ typedef struct {
 #define I2C3	((I2Cx_TypeDef *) I2C3_BASE)
 
 
-#define NVIC	((NVIC_TypeDef *) NVIC_BASE)
-
-/*---------------------------- Clock Enable Macros ----------------------------*/
-
-/* 
- *  Clock Enable Macros for GPIOx Peripherals
+/*
+ * *********************************************************Clock Enable Macros*********************************************************
  */
 
+/*
+ * Clock Enable Macros for GPIOx Peripherals
+ */
 #define GPIOA_CLK_EN()			(RCC->AHB1ENR |= (1 << 0))
 #define GPIOB_CLK_EN()			(RCC->AHB1ENR |= (1 << 1))
 #define GPIOC_CLK_EN()			(RCC->AHB1ENR |= (1 << 2))
 #define GPIOD_CLK_EN()			(RCC->AHB1ENR |= (1 << 3))
 #define GPIOE_CLK_EN()			(RCC->AHB1ENR |= (1 << 4))
 
-/* 
+/*
  * Clock Enable Macros for I2Cx Peripherals
  */
-
 #define I2C1_CLK_EN() 			(RCC->APB1ENR |= (1 << 21))
 #define I2C2_CLK_EN() 			(RCC->APB1ENR |= (1 << 22))
 #define I2C3_CLK_EN() 			(RCC->APB1ENR |= (1 << 23))
 
-/* 
- *  Clock Enable Macros for SPIx Peripherals
+/*
+ * Clock Enable Macros for SPIx Peripherals
  */
-
 #define SPI1_CLK_EN()			(RCC->APB2ENR |= (1 << 12))
 #define SPI2_CLK_EN()			(RCC->APB1ENR |= (1 << 14))
 #define SPI3_CLK_EN()			(RCC->APB1ENR |= (1 << 15))
 
-
-/* 
- *  Clock Enable Macros for USARTx & UARTx Peripherals
+/*
+ * Clock Enable Macros for USARTx & UARTx Peripherals
  */
-
 #define USART1_CLK_EN()			(RCC->APB2ENR |= (1 << 4))
 #define USART2_CLK_EN()			(RCC->APB1ENR |= (1 << 17))
 #define USART3_CLK_EN()			(RCC->APB1ENR |= (1 << 18))
@@ -380,49 +352,42 @@ typedef struct {
 #define UART5_CLK_EN()			(RCC->APB1ENR |= (1 << 20))
 #define USART6_CLK_EN()			(RCC->APB2ENR |= (1 << 5))
 
-/* 
+/*
  * Clock Enable Macros for SYSCFG peripherals
  */
-
 #define SYSCFG_CLK_EN()			(RCC->APB2ENR |= (1 << 14))
 
 
-
-/*---------------------------- Clock Disable Macros ----------------------------*/
-
-
-/* 
- *  Clock Disable Macros for GPIOx peripherals
+/*
+ * *********************************************************Clock Disable Macros*********************************************************
  */
 
+/*
+ * Clock Disable Macros for GPIOx peripherals
+ */
 #define GPIOA_CLK_DI()  		(RCC->AHB1ENR &= ~(1 << 0))
 #define GPIOB_CLK_DI()  		(RCC->AHB1ENR &= ~(1 << 1))
 #define GPIOC_CLK_DI()  		(RCC->AHB1ENR &= ~(1 << 2))
 #define GPIOD_CLK_DI()  		(RCC->AHB1ENR &= ~(1 << 3))
 #define GPIOE_CLK_DI()  		(RCC->AHB1ENR &= ~(1 << 4))
 
-
-/* 
- *  Clock Disable Macros for I2Cx peripherals
+/*
+ * Clock Disable Macros for I2Cx peripherals
  */
-
 #define I2C1_CLK_DI() 			(RCC->APB1ENR &= ~(1 << 21))
 #define I2C2_CLK_DI() 			(RCC->APB1ENR &= ~(1 << 22))
 #define I2C3_CLK_DI() 			(RCC->APB1ENR &= ~(1 << 23))
 
-
-/* 
- *  Clock Disable Macros for SPIx peripherals
+/*
+ * Clock Disable Macros for SPIx peripherals
  */
-
 #define SPI1_CLK_DI()			(RCC->APB2ENR &= ~(1 << 12))
 #define SPI2_CLK_DI()			(RCC->APB1ENR &= ~(1 << 14))
 #define SPI3_CLK_DI()			(RCC->APB1ENR &= ~(1 << 15))
 
-/* 
- *  Clock Disable Macros for USARTx & UARTx peripherals
+/*
+ * Clock Disable Macros for USARTx & UARTx peripherals
  */
-
 #define USART1_CLK_DI()			(RCC->APB2ENR &= ~(1 << 4))
 #define USART2_CLK_DI()			(RCC->APB1ENR &= ~(1 << 17))
 #define USART3_CLK_DI()			(RCC->APB1ENR &= ~(1 << 18))
@@ -430,30 +395,28 @@ typedef struct {
 #define UART5_CLK_DI()			(RCC->APB1ENR &= ~(1 << 20))
 #define USART6_CLK_DI()			(RCC->APB2ENR &= ~(1 << 5))
 
-/* 
- *  Clock Disable Macros for SYSCFGx peripherals
+/*
+ * Clock Disable Macros for SYSCFGx peripherals
  */
-
 #define SYSCFG_CLK_DI()			(RCC->APB2ENR &= ~(1 << 14))
 
 
-/*---------------------------- Peripheral Reset Macros ----------------------------*/
-
 /*
- *  GPIOx Reset macros
+ * *******************************************************Peripheral Reset Macros*******************************************************
  */
 
-#define GPIOA_RST()				do { (RCC->AHB1RSTR |= (1 << 0)); (RCC->AHB1RSTR &= ~(1 << 0));	} while(0)    // seding a high to low signal to reset
+/*
+ * GPIOx Reset macros
+ */
+#define GPIOA_RST()				do { (RCC->AHB1RSTR |= (1 << 0)); (RCC->AHB1RSTR &= ~(1 << 0));	} while(0)    // sending a high to low signal to reset
 #define GPIOB_RST()				do { (RCC->AHB1RSTR |= (1 << 1)); (RCC->AHB1RSTR &= ~(1 << 1)); } while(0)
 #define GPIOC_RST()				do { (RCC->AHB1RSTR |= (1 << 2)); (RCC->AHB1RSTR &= ~(1 << 2)); } while(0)
 #define GPIOD_RST()				do { (RCC->AHB1RSTR |= (1 << 3)); (RCC->AHB1RSTR &= ~(1 << 3)); } while(0)
 #define GPIOE_RST()				do { (RCC->AHB1RSTR |= (1 << 4)); (RCC->AHB1RSTR &= ~(1 << 4)); } while(0)
 
-
 /*
- *  USARTx Reset Macros
+ * USARTx Reset Macros
  */
-
 #define USART1_RST()			do { (RCC->APB2RSTR |= (1 << 4)); (RCC->APB2RSTR &= ~(1 << 4));   	} while(0)
 #define USART2_RST()			do { (RCC->APB1RSTR |= (1 << 17)); (RCC->APB1RSTR &= ~(1 << 17)); 	} while(0)
 #define USART3_RST()			do { (RCC->APB1RSTR |= (1 << 18)); (RCC->APB1RSTR &= ~(1 << 18)); 	} while(0)
@@ -461,12 +424,9 @@ typedef struct {
 #define UART5_RST()				do { (RCC->APB1RSTR |= (1 << 20)); (RCC->APB1RSTR &= ~(1 << 20)); 	} while(0)
 #define USART6_RST()			do { (RCC->APB2RSTR |= (1 << 5)); (RCC->APB2RSTR &= ~(1 << 5)); 	} while(0)
 
-
-
 /*
- *  SPIx Reset Macros
+ * SPIx Reset Macros
  */
-
 #define SPI1_RST()				do { (RCC->APB2RSTR |= (1 << 12)); (RCC->APB2RSTR &= ~(1 << 12)); } while(0)
 #define SPI2_RST()				do { (RCC->APB1RSTR |= (1 << 14)); (RCC->APB1RSTR &= ~(1 << 14)); } while(0)
 #define SPI3_RST()				do { (RCC->APB1RSTR |= (1 << 15)); (RCC->APB1RSTR &= ~(1 << 15)); } while(0)
@@ -474,17 +434,18 @@ typedef struct {
 /*
  * I2C Reset Macros
  */
+#define I2C1_RST()				do { (RCC->APB1RSTR |= (1 << 21)); (RCC->APB1RSTR &= ~(1 << 21)); } while(0)
+#define I2C2_RST()				do { (RCC->APB1RSTR |= (1 << 22)); (RCC->APB1RSTR &= ~(1 << 22)); } while(0)
+#define I2C3_RST()				do { (RCC->APB1RSTR |= (1 << 23)); (RCC->APB1RSTR &= ~(1 << 23)); } while(0)
 
 
-#define I2C1_RST()				do { (RCC->APB1RSTR |= (1 << 21)); (RCC->APB1RSTR &= ~(1 << 21)); } while(0);
-#define I2C2_RST()				do { (RCC->APB1RSTR |= (1 << 22)); (RCC->APB1RSTR &= ~(1 << 22)); } while(0);
-#define I2C3_RST()				do { (RCC->APB1RSTR |= (1 << 23)); (RCC->APB1RSTR &= ~(1 << 23)); } while(0);
+/*
+ * ****************************************************Generic & Helper Macros****************************************************
+ */
 
-
-
-
-/*  Some generic Macros */
-
+/*
+ * Some generic Macros
+ */
 #define ENABLE 					1
 #define DISABLE					0
 #define SET 					ENABLE
@@ -492,21 +453,23 @@ typedef struct {
 #define HIGH					ENABLE
 #define LOW						DISABLE
 
-
 /*
- *  Return port code for the given GPIOx base address
+ * Return port code for the given GPIOx base address
  */
-
 #define GPIO_BASEADDR_TO_CODE(x)		((x == GPIOA) ? 0 : \
 										 (x == GPIOB) ? 1 : \
 										 (x == GPIOC) ? 2 : \
 										 (x == GPIOD) ? 3 : \
 										 (x == GPIOE) ? 4 : 0)
 
+
 /*
- *  EXTI IRQ numbers.
+ * ****************************************************IRQ Numbers & NVIC Priorities****************************************************
  */
 
+/*
+ * EXTI IRQ numbers
+ */
 #define IRQ_NO_EXTI0			6
 #define IRQ_NO_EXTI1			7
 #define IRQ_NO_EXTI2			8
@@ -515,18 +478,15 @@ typedef struct {
 #define IRQ_NO_EXTI9_5			23
 #define IRQ_NO_EXTI15_10		40
 
-
 /*
- *  SPI IRQ Numbers
+ * SPI IRQ Numbers
  */
-
 #define IRQ_NO_SPI1				35
 #define IRQ_NO_SPI2				36
 #define IRQ_NO_SPI3				51
 
-
 /*
- *  USART IRQ Numbers
+ * USART IRQ Numbers
  */
 #define IRQ_NO_USART1			37
 #define IRQ_NO_USART2			38
@@ -536,17 +496,17 @@ typedef struct {
 #define IRQ_NO_USART6			71
 
 /*
- *  I2C IRQ Numbers
+ * I2C IRQ Numbers
  */
-
 #define	IRQ_NO_I2C1_EV			31
 #define	IRQ_NO_I2C1_ER			32
 #define	IRQ_NO_I2C2_EV			33
 #define	IRQ_NO_I2C2_ER			34
 #define	IRQ_NO_I2C3_EV			72
 #define	IRQ_NO_I2C3_ER			73
+
 /*
- *  IRQ Priorities
+ * IRQ Priorities
  */
 #define NVIC_IRQ_PRI_0 			0
 #define NVIC_IRQ_PRI_1 			1
@@ -566,12 +526,12 @@ typedef struct {
 #define NVIC_IRQ_PRI_15			15
 
 
-
-
-
-/************************************* Bit Position Definations of USART Peripheral ************************************/
 /*
- *  Bit position definitions USART_SR
+ * ********************************************Bit Position Definitions of USART Peripheral********************************************
+ */
+
+/*
+ * Bit position definitions USART_SR
  */
 #define USART_SR_PE				0
 #define USART_SR_FE				1
@@ -585,7 +545,7 @@ typedef struct {
 #define USART_SR_CTS			9
 
 /*
- *  Bit position definitions USART_CR1
+ * Bit position definitions USART_CR1
  */
 #define USART_CR1_SBK			0
 #define USART_CR1_RWU			1
@@ -604,7 +564,7 @@ typedef struct {
 #define USART_CR1_OVER8			15
 
 /*
- *  Bit position definitions USART_CR2
+ * Bit position definitions USART_CR2
  */
 #define USART_CR2_ADD			0
 #define USART_CR2_LBDL			5
@@ -616,9 +576,8 @@ typedef struct {
 #define USART_CR2_STOP			12
 #define USART_CR2_LINEN			14
 
-
 /*
- *  Bit position definitions USART_CR3
+ * Bit position definitions USART_CR3
  */
 #define USART_CR3_EIE			0
 #define USART_CR3_IREN			1
@@ -634,12 +593,13 @@ typedef struct {
 #define USART_CR3_ONEBIT		11
 
 
-/************************************* Bit Position Definations of SPI Peripheral ************************************/
-
 /*
- *  Bit position definitions SPI_SR
+ * *********************************************Bit Position Definitions of SPI Peripheral*********************************************
  */
 
+/*
+ * Bit position definitions SPI_SR
+ */
 #define SPI_SR_RXNE				0
 #define SPI_SR_TXE				1
 #define SPI_SR_CHSIDE			2
@@ -651,9 +611,8 @@ typedef struct {
 #define SPI_SR_FRE				8
 
 /*
- *  Bit position definitions SPI_CR1
+ * Bit position definitions SPI_CR1
  */
-
 #define SPI_CR1_CPHA			0
 #define SPI_CR1_CPOL			1
 #define SPI_CR1_MSTR			2
@@ -670,9 +629,8 @@ typedef struct {
 #define SPI_CR1_BIDIMODE		15
 
 /*
- *  Bit position definitions SPI_CR2
+ * Bit position definitions SPI_CR2
  */
-
 #define SPI_CR2_RXDMAEN			0
 #define SPI_CR2_TXDMAEN			1
 #define SPI_CR2_SSOE			2
@@ -682,8 +640,13 @@ typedef struct {
 #define SPI_CR2_TXEIE			7
 
 
-/************************************* Bit Position Definations of I2C Peripheral ************************************/
+/*
+ * *********************************************Bit Position Definitions of I2C Peripheral*********************************************
+ */
 
+/*
+ * Bit position definitions I2C_CR1
+ */
 #define I2C_CR1_PE				0
 #define I2C_CR1_SMBUS			1
 #define I2C_CR1_SMBTYPE			3
@@ -699,7 +662,9 @@ typedef struct {
 #define I2C_CR1_ALERT			13
 #define I2C_CR1_SWRST			15
 
-
+/*
+ * Bit position definitions I2C_CR2
+ */
 #define I2C_CR2_FREQ			0
 #define I2C_CR2_ITERREN			8
 #define I2C_CR2_ITEVTEN			9
@@ -707,7 +672,9 @@ typedef struct {
 #define I2C_CR2_DMAEN			11
 #define I2C_CR2_LAST			12
 
-
+/*
+ * Bit position definitions I2C_SR1
+ */
 #define I2C_SR1_SB				0
 #define I2C_SR1_ADDR			1
 #define I2C_SR1_BTF				2
@@ -723,7 +690,9 @@ typedef struct {
 #define I2C_SR1_TIMEOUT			14
 #define I2C_SR1_SMBALERT		15
 
-
+/*
+ * Bit position definitions I2C_SR2
+ */
 #define I2C_SR2_MSL				0
 #define I2C_SR2_BUSY			1
 #define I2C_SR2_TRA				2
@@ -732,7 +701,6 @@ typedef struct {
 #define I2C_SR2_SMBHOST			6
 #define I2C_SR2_DUALF			7
 #define I2C_SR2_PEC				8
-
 
 
 #endif /* STM32F407XX_H_ */

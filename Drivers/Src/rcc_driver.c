@@ -6,13 +6,16 @@
  */
 
 
-#include <rcc_driver.h>
+#include "rcc_driver.h"
 
 
 u16 AHB_PreScalers[] = {2, 4, 8, 16, 32, 64, 128, 256, 512};
 u8 APB_PreScalers[] = {2, 4, 8, 16};
 
 
+/*
+ * *******************************************************Clock Frequency Retrieval APIs******************************************************
+ */
 
 u32 RCC_GetPCLK1Value(void) {
 

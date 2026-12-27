@@ -27,7 +27,7 @@ typedef struct {
     u8 PinNumber;                          /*!< possible values from @GPIO_PIN >*/
     u8 PinMode;                            /*!< possible values from @GPIO_MODES >*/
     u8 PinOPType;                          /*!< possible values from @GPIO_OTYPE >*/
-    u8 PinSpeed;                           /*!< possible values from @GPIO_SPEED >*/
+    u8 PinOSpeed;                          /*!< possible values from @GPIO_OSPEED >*/
     u8 PinPuPdControl;                     /*!< possible values from @GPIO_PUPD >*/
     u8 PinAltFunction;                     /*!< possible values from @GPIO_ALT >*/
 } GPIO_PinConfig_t;
@@ -91,7 +91,7 @@ typedef struct {
 #define GPIO_OTYPE_OD           0b1             /*!< Open-drain Mode >*/
 
 /* 
- *  @GPIO_SPEED
+ *  @GPIO_OSPEED
  *  GPIO pin possible speeds
  */
 #define GPIO_OSPEED_L           0b00
@@ -136,39 +136,110 @@ typedef struct {
  *                               APIs supported by this driver                             *
  *******************************************************************************************/
 
-/* 
- *  Peripheral clock setup
+/*
+ * *******************************************************Peripheral Clock Control******************************************************
  */
 
-
+/**
+ * @fn          - GPIO_PeriClockControl
+ * @brief       - Enables or disables peripheral clock for the given GPIO port
+ * @param[in]   - pGPIOx: Base address of the GPIO peripheral
+ * @param[in]   - EnorDi: ENABLE or DISABLE macro
+ */
 void GPIO_PeriClockControl(GPIO_TypeDef *pGPIOx, u8 EnorDi);
 
-/* 
- *  Init & DeInit
+/*
+ * ************************************************************Init & DeInit************************************************************
  */
 
+/**
+ * @fn          - GPIO_Init
+ * @brief       - Initializes the given GPIO pin according to the handle configuration
+ * @param[in]   - pGPIOHandle: Pointer to the GPIO handle structure
+ */
 void GPIO_Init(GPIO_Handle_t *pGPIOHandle);
+
+/**
+ * @fn          - GPIO_DeInit
+ * @brief       - Resets all registers of the given GPIO port to their default values
+ * @param[in]   - pGPIOx: Base address of the GPIO peripheral to be reset
+ */
 void GPIO_DeInit(GPIO_TypeDef* pGPIOx);        /*!< By this we will get the base address of the respective GPIO port to be reset >*/
 
 
 
 
-/* 
- *  Data Read & Write
+/*
+ * ***********************************************************Data Read & Write***********************************************************
  */
 
+/**
+ * @fn          - GPIO_ReadInputPin
+ * @brief       - Reads the logic level from a specific GPIO input pin
+ * @param[in]   - pGPIOx: Base address of the GPIO peripheral
+ * @param[in]   - PinNumber: Pin number to read (0 to 15, from @GPIO_PIN)
+ * @return      - 0 or 1 representing the pin input state
+ */
 u8 GPIO_ReadInputPin(GPIO_TypeDef* pGPIOx, u8 PinNumber);
+
+/**
+ * @fn          - GPIO_ReadInputPort
+ * @brief       - Reads the entire 16-bit input data register of the given GPIO port
+ * @param[in]   - pGPIOx: Base address of the GPIO peripheral
+ * @return      - 16-bit value representing the state of all pins on the port
+ */
 u16 GPIO_ReadInputPort(GPIO_TypeDef* pGPIOx);
+
+/**
+ * @fn          - GPIO_WriteOutputPin
+ * @brief       - Writes a logic level to a specific GPIO output pin
+ * @param[in]   - pGPIOx: Base address of the GPIO peripheral
+ * @param[in]   - PinNumber: Pin number to write to (0 to 15, from @GPIO_PIN)
+ * @param[in]   - Value: Output value to write (GPIO_PIN_SET or GPIO_PIN_RESET)
+ */
 void GPIO_WriteOutputPin(GPIO_TypeDef* pGPIOx, u8 PinNumber, u8 Value);
+
+/**
+ * @fn          - GPIO_WriteOutputPort
+ * @brief       - Writes a 16-bit value to the output data register of the given GPIO port
+ * @param[in]   - pGPIOx: Base address of the GPIO peripheral
+ * @param[in]   - Value: 16-bit value to write to the port
+ */
 void GPIO_WriteOutputPort(GPIO_TypeDef* pGPIOx, u16 Value);
+
+/**
+ * @fn          - GPIO_ToggleOutputPin
+ * @brief       - Toggles the current output state of the specified GPIO pin
+ * @param[in]   - pGPIOx: Base address of the GPIO peripheral
+ * @param[in]   - PinNumber: Pin number to toggle (0 to 15, from @GPIO_PIN)
+ */
 void GPIO_ToggleOutputPin(GPIO_TypeDef* pGPIOx, u8 PinNumber);
 
-/* 
- *  IRQ Configuration and ISR handling
+/*
+ * ****************************************************IRQ Configuration and ISR Handling**************************************************
  */
 
+/**
+ * @fn          - GPIO_IRQEnOrDi
+ * @brief       - Enables or disables the given IRQ number in the NVIC
+ * @param[in]   - IRQNumber: IRQ number corresponding to the EXTI line
+ * @param[in]   - EnorDi: ENABLE or DISABLE macro
+ */
 void GPIO_IRQEnOrDi(u8 IRQNumber, u8 EnorDi);
+
+/**
+ * @fn          - GPIO_IRQPriorityConfig
+ * @brief       - Configures the interrupt priority for the given IRQ number
+ * @param[in]   - IRQNumber: IRQ number corresponding to the EXTI line
+ * @param[in]   - IRQPriority: Priority value to assign
+ */
 void GPIO_IRQPriorityConfig(u8 IRQNumber, u8 IRQPriority);
+
+/**
+ * @fn          - GPIO_ISRHandling
+ * @brief       - Clears the pending interrupt flag for the specified GPIO pin
+ * @param[in]   - PinNumber: Pin number associated with the triggered EXTI interrupt
+ */
 void GPIO_ISRHandling(u8 PinNumber);
 
 

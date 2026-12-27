@@ -1,8 +1,8 @@
 /*
- * usart_driver.c
+- usart_driver.c
  *
- *  Created on: Oct 25, 2026
- *      Author: rajat
+-  Created on: Oct 25, 2026
+-      Author: rajat
  */
 
 
@@ -11,15 +11,8 @@
 
 
 /*
- *  Peripheral Clock Enable
+- ****************************************************Peripheral Clock Control****************************************************
  */
-/* ***************************************************************
- *  @fn                 - USART_PeriClockControl
- * @brief               - Initializes the USART's peripheral clock.
- *
- * @param[in]           - A pointer to the USARTx_TypeDef structure
- *
- * ***************************************************************/
 
 void USART_PeriClockControl(USARTx_TypeDef* pUSARTx, u8 EnOrDi) {
 	if(EnOrDi == ENABLE) {
@@ -44,17 +37,8 @@ void USART_PeriClockControl(USARTx_TypeDef* pUSARTx, u8 EnOrDi) {
 
 
 /*
- * 	Init & DeInit Operations
+- *********************************************************Init & DeInit*********************************************************
  */
-
-/* ***************************************************************
- *  @fn                 - USART_SetBaudRate
- * @brief               -
- *
- * @param[in]           - A pointer to the USART_TypeDef structure
- * @param[in]           - The baud rate to be configured
- *
- * ***************************************************************/
 
 void USART_SetBaudRate(USARTx_TypeDef *pUSARTx, u32 BaudRate) {
 	u32 PCLKx;
@@ -86,14 +70,6 @@ void USART_SetBaudRate(USARTx_TypeDef *pUSARTx, u32 BaudRate) {
 
 
 
-
-/* ***************************************************************
- *  @fn                 - USART_Init
- * @brief               - Initializes the USART peripheral according to the configuration structure provided by the user
- *
- * @param[in]           - A pointer to the USART_Handle structure
- *
- * ***************************************************************/
 
 void USART_Init(USARTx_Handle_t *pUSARTx_Handle) {
 //	USART_PeriClockControl(pUSARTx_Handle->pUSARTx, ENABLE); // we can do this in the driver code as well
@@ -152,14 +128,6 @@ void USART_Init(USARTx_Handle_t *pUSARTx_Handle) {
 
 
 
-/* ***************************************************************
- *  @fn                 - USART_DeInit
- * @brief               - De-Initializes the USART peripheral.
- *
- * @param[in]           - A pointer to the USART_Handle structure
- *
- * ***************************************************************/
-
 void USART_DeInit(USARTx_Handle_t *pUSARTx) {
 	if(pUSARTx == USART1) {
 		USART1_RST();
@@ -180,19 +148,9 @@ void USART_DeInit(USARTx_Handle_t *pUSARTx) {
 
 
 /*
- *	Read & Write Operations
+- ***********************************************************Data Read & Write***********************************************************
  */
 
-
-/* ***************************************************************
- *  @fn                 - USART_SendData
- * @brief               - Sends data using the USART peripheral
- *
- * @param[in]           - A pointer to the USART_Handle structure
- * @param[in]           - A pointer to the array of 8 bytes each or an array of characters
- * @param[in]           - The number of bytes to be transmitted
- *
- * ***************************************************************/
 
 void USART_SendData(USARTx_Handle_t *pUSARTx_Handle, u8 *pTxBuffer, u32 Len) {
 
@@ -200,9 +158,9 @@ void USART_SendData(USARTx_Handle_t *pUSARTx_Handle, u8 *pTxBuffer, u32 Len) {
    // Loop over until "Len" number of bytes are transferred
 	for(u32 i = 0 ; i < Len; i++) {
 		/*
-		 * TXE bit is set by hardware and it indicates, data has been moved from TDR to the shift register and the data transmission has started.
-		 * The TDR register is empty.
-		 * The next data can be written in the USART_DR register without overwriting the previous data.
+		 *	TXE bit is set by hardware and it indicates, data has been moved from TDR to the shift register and the data transmission has started.
+		 *	The TDR register is empty.
+		 *	The next data can be written in the USART_DR register without overwriting the previous data.
 		 */
 		while(!USART_GetFlagStatus(pUSARTx_Handle->pUSARTx,  USART_SR_TXE)); // wait here if TXE = 0 .i.e data is being written to the DR.
 
@@ -236,16 +194,6 @@ void USART_SendData(USARTx_Handle_t *pUSARTx_Handle, u8 *pTxBuffer, u32 Len) {
 
 
 
-/* ***************************************************************
- *  @fn                 - USART_RecieveData
- * @brief               - Recieves data using the USART peripheral
- *
- * @param[in]           - A pointer to the USART_Handle structure
- * @param[in]           - A pointer to the array of 8 bytes each or an array of characters where the data recieved is to be stored.
- * @param[in]           - The number of bytes to be recieved
- *
- * ***************************************************************/
-
 void USART_RecieveData(USARTx_Handle_t* pUSARTx_Handle, u8 *pRxBuffer, u32 Len) {
 	for(u32 i = 0; i < Len; i++) {
 		// Wait until the data is being recieved i.e. wait until the RXNE bit is set.
@@ -274,16 +222,6 @@ void USART_RecieveData(USARTx_Handle_t* pUSARTx_Handle, u8 *pRxBuffer, u32 Len) 
 
 
 
-/* ***************************************************************
- *  @fn                 - USART_SendDataIT
- * @brief               - Recieves data using the USART peripheral also configures interrupts
- *
- * @param[in]           - A pointer to the USART_Handle structure
- * @param[in]           - A pointer to the array of 8 bytes each or an array of characters where the data recieved is to be stored.
- * @param[in]           - The number of bytes to be recieved
- *
- * ***************************************************************/
-
 u8 USART_SendDataIT(USARTx_Handle_t* pUSARTx_Handle, u8 *pTxBuffer, u32 Len) {
 	u8 state = pUSARTx_Handle->TxState;
 
@@ -302,16 +240,6 @@ u8 USART_SendDataIT(USARTx_Handle_t* pUSARTx_Handle, u8 *pTxBuffer, u32 Len) {
 
 
 
-/* ***************************************************************
- *  @fn                 - USART_RecieveDataIT
- * @brief               - Recieves data using the USART peripheral also configures interrupts
- *
- * @param[in]           - A pointer to the USART_Handle structure
- * @param[in]           - A pointer to the array of 8 bytes each or an array of characters where the data recieved is to be stored.
- * @param[in]           - The number of bytes to be recieved
- *
- * ***************************************************************/
-
 u8 USART_RecieveDataIT(USARTx_Handle_t* pUSARTx_Handle, u8 *pRxBuffer, u32 Len) {
 	u8 state = pUSARTx_Handle->RxState;
 
@@ -328,34 +256,17 @@ u8 USART_RecieveDataIT(USARTx_Handle_t* pUSARTx_Handle, u8 *pRxBuffer, u32 Len) 
 }
 
 
-
-/* ***************************************************************
- *  @fn                 - USART_IRQPriorityConfig
- * @brief               - Recieves data using the USART peripheral also configures interrupts
- *
- * @param[in]           - A pointer to the USART_Handle structure
- * @param[in]           - A pointer to the array of 8 bytes each or an array of characters where the data recieved is to be stored.
- * @param[in]           - The number of bytes to be recieved
- *
- * ***************************************************************/
+/*
+- ****************************************************IRQ Configuration and ISR Handling****************************************************
+ */
 
 void USART_IRQPriorityConfig(u8 IRQNumber, u32 IRQPriority) {
-	NVIC->IPR[IRQNumber/4] &= ~(0xFFUL << ((IRQNumber%4)*8));
-	NVIC->IPR[IRQNumber/4] |= (IRQPriority << ((IRQNumber%4)*8));
+	NVIC->IPR[IRQNumber/4] &= ~(0xFFUL << (IRQNumber%4)*8);
+	NVIC->IPR[IRQNumber/4] |= ((IRQPriority << 4) << (IRQNumber%4)*8);
 }
 
 
 
-
-/* ***************************************************************
- *  @fn                 - USART_IRQInterruptConfig
- * @brief               - Recieves data using the USART peripheral also configures interrupts
- *
- * @param[in]           - A pointer to the USART_Handle structure
- * @param[in]           - A pointer to the array of 8 bytes each or an array of characters where the data recieved is to be stored.
- * @param[in]           - The number of bytes to be recieved
- *
- * ***************************************************************/
 
 void USART_IRQInterruptConfig(u8 IRQNumber, u8 EnorDi) {
 	if(EnorDi == ENABLE) {
@@ -371,16 +282,6 @@ void USART_IRQInterruptConfig(u8 IRQNumber, u8 EnorDi) {
 
 
 
-
-/* ***************************************************************
- *  @fn                 - USART_IRQHandling
- * @brief               - Recieves data using the USART peripheral also configures interrupts
- *
- * @param[in]           - A pointer to the USART_Handle structure
- * @param[in]           - A pointer to the array of 8 bytes each or an array of characters where the data recieved is to be stored.
- * @param[in]           - The number of bytes to be recieved
- *
- * ***************************************************************/
 
 void USART_IRQHandling(USARTx_Handle_t *pUSARTx_Handle) {
 	// 1. Check the TC and TCIE (Transmission Complete Flag)
@@ -460,20 +361,9 @@ void USART_IRQHandling(USARTx_Handle_t *pUSARTx_Handle) {
 }
 
 
-
-
-
-
-/* ***************************************************************
- *  @fn                 - USART_PeripheralControl
- * @brief               - Sets or clears the UE bit in the CR1 register
- *
- * @param[in]           - A pointer to the USART_TypeDef structure
- * @param[in]           - ENABLE or DISABLE
- *
- * Note					- Refer the RM0090 pg no. 965 & 1006 for more details
- *
- * ***************************************************************/
+/*
+- ****************************************************Other Peripheral control APIs****************************************************
+ */
 
 void USART_PeripheralControl(USARTx_TypeDef *pUSARTx, u8 EnOrDi) {
     if(EnOrDi == ENABLE) {
@@ -485,19 +375,6 @@ void USART_PeripheralControl(USARTx_TypeDef *pUSARTx, u8 EnOrDi) {
 
 
 
-
-/* ***************************************************************
- *  @fn                 - USART_GetFlagStatus
- * @brief               - Returns the status of the respective flag whether it is SET or CLEARED
- *
- * @param[in]           - A pointer to the USART_TypeDef structure
- * @param[in]           - Name of the flag.
- *
- * @return				- 1 or 0
- *
- * Note 				- Refer the usart_driver.h for various flag names in the SR register
- *
- * ***************************************************************/
 
 u8 USART_GetFlagStatus(USARTx_TypeDef *pUSARTx, u8 FlagName) {
 	if(FlagName == USART_SR_PE) {
@@ -525,18 +402,10 @@ u8 USART_GetFlagStatus(USARTx_TypeDef *pUSARTx, u8 FlagName) {
 }
 
 
-
+/*
+- ****************************************************Application Event Call Back****************************************************
+ */
 
 __attribute__((weak)) void USART_ApplicationEventCallback(USARTx_Handle_t *pUSARTHandle,u8 EventName) {
 
 }
-
-
-
-
-
-
-
-
-
-

@@ -9,20 +9,9 @@
 #include "spi_driver.h"
 
 
- /*
-  * Peripheral clock setup
-  */
-
-
-/* ***************************************************************
- *  @fn                 - SPI_PeriClockControl
- * @brief               - This function enables or disables peripheral clock for the given SPI peripheral
- *
- * @param[in]           - base address of the SPIx peripheral
- * @param[in]           - ENABLE or DISABLE macro
- *
- * ***************************************************************/
-
+/*
+ * ****************************************************Peripheral Clock Control****************************************************
+ */
 void SPI_PeriClockControl(SPIx_TypeDef *pSPIx, u8 EnorDi) {
     if(EnorDi == ENABLE) {
         if(pSPIx == SPI1){
@@ -44,16 +33,9 @@ void SPI_PeriClockControl(SPIx_TypeDef *pSPIx, u8 EnorDi) {
 }
 
 
-
-
-/* ***************************************************************
- *  @fn                 - SPI_Init
- * @brief               - This function intitializes the given SPI peripheral according to the user configured settings
- *
- * @param[in]           - A pointer to the SPI_Handle structure
- *
- * ***************************************************************/
-
+/*
+ * *********************************************************Init & DeInit*********************************************************
+ */
 void SPI_Init(SPIx_Handle_t *pSPIx_Handle) {
 	u32 tempReg = pSPIx_Handle->pSPIx->CR1;
 
@@ -92,17 +74,7 @@ void SPI_Init(SPIx_Handle_t *pSPIx_Handle) {
 }
 
 
-
-
-/* ***************************************************************
- *  @fn                 - SPI_DeInit
- * @brief               - De-Initializes the USART peripheral.
- *
- * @param[in]           - base address of the SPIx peripheral
- *
- * ***************************************************************/
-
-void SPI_DeInit(SPIx_TypeDef* pSPIx) {      /*!< By this we will get the base address of the respective SPI port to be reset >*/
+void SPI_DeInit(SPIx_TypeDef* pSPIx) {
 	if(pSPIx == SPI1) {
 		SPI1_RST();
 	} else if(pSPIx == SPI2) {
@@ -113,26 +85,15 @@ void SPI_DeInit(SPIx_TypeDef* pSPIx) {      /*!< By this we will get the base ad
 }
 
 
-
-
-
-/* ***************************************************************
- *  @fn                 - SPI_SendData
- * @brief               - Sends the data.
- *
- * @param[in]           - base address of the SPIx peripheral
- * @param[in]           - a pointer to the Transmit Buffer
- * @param[in]           - Number of bytes to be sent
- *
- * Note					- This is a blocking call
- * ***************************************************************/
-
+/*
+ * ***********************************************************Data Read & Write***********************************************************
+ */
 void SPI_SendData(SPIx_TypeDef* pSPIx, u8* pTxBuffer, u32 Len) {
 	while(Len > 0) {
 		/*	rm0090 - Pg.No. 881
-		 * 	TXE flag (Tx buffer empty) is set when the data are transferred from the Tx buffer to the
+		 *	TXE flag (Tx buffer empty) is set when the data are transferred from the Tx buffer to the
 		 *	shift register. It indicates that the internal Tx buffer is ready to be loaded with the next data.
-		 *	- When TXE = 1, The Tx buffer is empty, and ready to be loaded with the next data
+		 *	When TXE = 1, The Tx buffer is empty, and ready to be loaded with the next data
 		 */
 
 
@@ -153,24 +114,12 @@ void SPI_SendData(SPIx_TypeDef* pSPIx, u8* pTxBuffer, u32 Len) {
 }
 
 
-
-
-/* ***************************************************************
- *  @fn                 - SPI_RecieveData
- * @brief               - Recieves the data.
- *
- * @param[in]           - base address of the SPIx peripheral
- * @param[in]           - a pointer to the Recieve Buffer
- * @param[in]           - Number of bytes to be Recieved
- *
- * ***************************************************************/
-
 void SPI_RecieveData(SPIx_TypeDef* pSPIx, u8* pRxBuffer, u32 Len) {
 	while(Len > 0) {
 		/* 	rm0090 - Pg.No. 881
 		 * 	The RXNE flag (Rx buffer not empty) is set on the last sampling clock edge, when the data
-			are transferred from the shift register to the Rx buffer. It indicates that data are ready to be
-			read from the SPI_DR register
+		 *	are transferred from the shift register to the Rx buffer. It indicates that data are ready to be
+		 *	read from the SPI_DR register
 		 */
 
 		while(!SPI_GetFlagStatus(pSPIx, SPI_FLAG_RXNE));
@@ -188,20 +137,6 @@ void SPI_RecieveData(SPIx_TypeDef* pSPIx, u8* pRxBuffer, u32 Len) {
 }
 
 
-
-
-
-
-/* ***************************************************************
- *  @fn                 - SPI_SendDataIT
- * @brief               - Sends the data using interrupts
- *
- * @param[in]           - base address of the SPIx peripheral
- * @param[in]           - a pointer to the Transmit Buffer
- * @param[in]           - Number of bytes to be sent
- *
- * Note					- This is a blocking call
- * ***************************************************************/
 u8 SPI_SendDataIT(SPIx_Handle_t* pSPIx_Handle, u8* pTxBuffer, u32 Len) {
 	u8 state = pSPIx_Handle->TxState;
 	if(pSPIx_Handle->TxState != SPI_BUSY_TX) {
@@ -220,17 +155,6 @@ u8 SPI_SendDataIT(SPIx_Handle_t* pSPIx_Handle, u8* pTxBuffer, u32 Len) {
 }
 
 
-
-/* ***************************************************************
- *  @fn                 - SPI_RecieveDataIT
- * @brief               - Recieves the data using interrupts
- *
- * @param[in]           - base address of the SPIx peripheral
- * @param[in]           - a pointer to the Transmit Buffer
- * @param[in]           - Number of bytes to be sent
- *
- * Note					- This is a blocking call
- * ***************************************************************/
 u8 SPI_RecieveDataIT(SPIx_Handle_t* pSPIx_Handle, u8* pRxBuffer, u32 Len) {
 	u8 state = pSPIx_Handle->RxState;
 
@@ -248,15 +172,10 @@ u8 SPI_RecieveDataIT(SPIx_Handle_t* pSPIx_Handle, u8* pRxBuffer, u32 Len) {
 	return state;
 }
 
-/* ***************************************************************
- *  @fn                 - SPI_IRQEnOrDi
- * @brief               - Recieves the data.
- *
- * @param[in]           - base address of the SPIx peripheral
- * @param[in]           - a pointer to the Recieve Buffer
- * @param[in]           - Number of bytes to be Recieved
- *
- * ***************************************************************/
+
+/*
+ * ****************************************************IRQ Configuration and ISR Handling****************************************************
+ */
 void SPI_IRQEnOrDi(u8 IRQNumber, u8 EnorDi) {
 	if(EnorDi == ENABLE) {
 		NVIC->ISER[IRQNumber/32] |= (1UL << (IRQNumber%32));
@@ -266,36 +185,12 @@ void SPI_IRQEnOrDi(u8 IRQNumber, u8 EnorDi) {
 }
 
 
-
-
-/* ***************************************************************
- *  @fn                 - SPI_IRQPriorityConfig
- * @brief               - Recieves the data.
- *
- * @param[in]           - base address of the SPIx peripheral
- * @param[in]           - a pointer to the Recieve Buffer
- * @param[in]           - Number of bytes to be Recieved
- *
- * ***************************************************************/
-
 void SPI_IRQPriorityConfig(u8 IRQNumber, u8 IRQPriority) {
 	u32 value = IRQPriority << 4;
 	NVIC->IPR[IRQNumber/4] &= ~(0xFFUL << ((IRQNumber%4)*8));
 	NVIC->IPR[IRQNumber/4] |= (value << ((IRQNumber%4)*8));
 }
 
-
-
-
-/* ***************************************************************
- *  @fn                 - SPI_ISRHandling
- * @brief               - Recieves the data.
- *
- * @param[in]           - base address of the SPIx peripheral
- * @param[in]           - a pointer to the Recieve Buffer
- * @param[in]           - Number of bytes to be Recieved
- *
- * ***************************************************************/
 
 void SPI_ISRHandling(SPIx_Handle_t* pSPIx_Handle) {
 	// 1. Interrupt caused by Transmitting
@@ -321,7 +216,7 @@ void SPI_ISRHandling(SPIx_Handle_t* pSPIx_Handle) {
 			// disable the interrupts and resetting the buffers and the configurations
 			// in the handle structure.
 			pSPIx_Handle->pSPIx->CR2 &= ~(1 << SPI_CR2_TXEIE);
-			pSPIx_Handle->pTxBuffer = NULL;    /*!< Will have to include stddef.h for NULL>*/
+			pSPIx_Handle->pTxBuffer = NULL;
 			pSPIx_Handle->TxLen = 0;
 			pSPIx_Handle->TxState = SPI_READY;
 			SPI_ApplicationCallBack(pSPIx_Handle, SPI_EVEN_TX_CMPLT);
@@ -344,7 +239,7 @@ void SPI_ISRHandling(SPIx_Handle_t* pSPIx_Handle) {
 		}
 		if(pSPIx_Handle->RxLen == 0) {
 			pSPIx_Handle->pSPIx->CR2 &= ~(1 << SPI_CR2_RXNEIE);
-			pSPIx_Handle->pRxBuffer = NULL;    /*!< Will have to include stddef.h for NULL>*/
+			pSPIx_Handle->pRxBuffer = NULL;
 			pSPIx_Handle->RxLen = 0;
 			pSPIx_Handle->RxState = SPI_READY;
 			SPI_ApplicationCallBack(pSPIx_Handle, SPI_EVEN_RX_CMPLT);
@@ -363,26 +258,11 @@ void SPI_ISRHandling(SPIx_Handle_t* pSPIx_Handle) {
 }
 
 
-
-/* ***************************************************************
- *  @fn                 - SPI_GetFlagStatus
- * @brief               - Returns the status of the flag.
- *
- * @param[in]           - base address of the SPIx peripherals
- * @param[in]           - The name of the flag define in the header file "spi_driver.h"
- * ***************************************************************/
+/*
+ * ****************************************************Other Peripheral control APIs****************************************************
+ */
 u8 SPI_GetFlagStatus(SPIx_TypeDef *pSPIx, u32 FlagName) { return pSPIx->SR & FlagName; }
 
-
-
-
-/* ***************************************************************
- *  @fn                 - SPI_SSIConfig
- * @brief               - Sets or Resets the SSI bit in the CR1 register
- *
- * @param[in]           - base address of the SPIx peripherals
- * @param[in]           - ENABLE or DISABLE
- * ***************************************************************/
 
 void SPI_SSIConfig(SPIx_TypeDef* pSPIx, u8 EnorDi) {
 	if(EnorDi == SET) {
@@ -393,17 +273,6 @@ void SPI_SSIConfig(SPIx_TypeDef* pSPIx, u8 EnorDi) {
 }
 
 
-
-
-/* ***************************************************************
- *  @fn                 - SPI_SSOEconfig
- * @brief               - Sets or Resets the SSOE bit in the CR1 register
- *
- * @param[in]           - base address of the SPIx peripherals
- * @param[in]           - ENABLE or DISABLE
- *
- * ***************************************************************/
-
 void SPI_SSOEConfig(SPIx_TypeDef* pSPIx, u8 EnorDi) {
 	if(EnorDi == SET) {
 		pSPIx->CR2 |= (1 << SPI_CR2_SSOE);
@@ -412,17 +281,6 @@ void SPI_SSOEConfig(SPIx_TypeDef* pSPIx, u8 EnorDi) {
 	}
 }
 
-
-
-
-/* ***************************************************************
- *  @fn                 - SPI_PeripheralControl
- * @brief               - Enables or Disables the SPI Peripheral
- *
- * @param[in]           - base address of the SPIx peripherals
- * @param[in]           - ENABLE or DISABLE
- *
- * ***************************************************************/
 
 void SPI_PeripheralControl(SPIx_TypeDef* pSPIx, u8 EnorDi) {
 	if(EnorDi == ENABLE) {
@@ -433,14 +291,9 @@ void SPI_PeripheralControl(SPIx_TypeDef* pSPIx, u8 EnorDi) {
 }
 
 
-
-
+/*
+ * ****************************************************Application Event Call Back****************************************************
+ */
 __attribute__((weak)) void SPI_ApplicationCallBack(SPIx_Handle_t* pSPIx_Handle, u8 EventName) {
 
 }
-
-
-
-
-
-

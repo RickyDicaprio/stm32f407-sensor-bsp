@@ -70,8 +70,8 @@ void USART1_Init() {
 
 	Usart1.pUSARTx = USART1;
 	Usart1.USARTx_Config.Mode = USART_MODE_TXRX;
-	Usart1.USARTx_Config.BaudRate = USART_BAUD_115200;
-	Usart1.USARTx_Config.HWFlowControl = USART_HWFLOWCTRL_NONE;
+	Usart1.USARTx_Config.BaudRate = USART_STD_BAUD_115200;
+	Usart1.USARTx_Config.HWFlowControl = USART_HW_FLOW_CTRL_NONE;
 	Usart1.USARTx_Config.NoOfStopBits = USART_STOPBITS_1;
 	Usart1.USARTx_Config.ParityControl = USART_PARITY_DI;
 	Usart1.USARTx_Config.WordLength = USART_WORDLEN_8;
