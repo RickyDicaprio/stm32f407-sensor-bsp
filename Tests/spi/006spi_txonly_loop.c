@@ -1,5 +1,5 @@
 /*
- * 005spi_tx.c
+ * 006spi_txonly_loop.c
  *
  *  Created on: Dec 6, 2026
  *      Author: rajat
@@ -86,7 +86,3 @@ void spi_txonly(void) {
 		for (volatile uint32_t i = 0; i < 50000; i++);
 	}
 }
-
-
-
-

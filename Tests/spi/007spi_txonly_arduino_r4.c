@@ -1,5 +1,5 @@
 /*
- * 006spi_arduinoR4_txonly.c
+ * 007spi_txonly_arduino_r4.c
  *
  *  Created on: Dec 6, 2026
  *      Author: rajat
@@ -7,7 +7,7 @@
 
 
 /*
- * 005spi_tx.c
+ * 007spi_txonly_arduino_r4.c
  * Master TX to Arduino UNO R4 WiFi Slave
  */
 

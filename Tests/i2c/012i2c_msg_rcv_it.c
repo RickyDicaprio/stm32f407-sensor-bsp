@@ -38,10 +38,10 @@ void I2C1_GPIOInitRxIt() {
 
 	GPIO_PeriClockControl(i2c1_gpio.pGPIOx, ENABLE);
 
-	// PB6 -> SCL
+	// PB8 -> SCL
 	i2c1_gpio.GPIO_PinConfig.PinNumber = GPIO_PIN_8;
 	GPIO_Init(&i2c1_gpio);
-	// PB7 -> SDA
+	// PB9 -> SDA
 	i2c1_gpio.GPIO_PinConfig.PinNumber = GPIO_PIN_9;
 	GPIO_Init(&i2c1_gpio);
 }
@@ -137,6 +137,3 @@ void I2C_ApplicationEventCallBack(I2Cx_Handle_t* pI2Cx_Handle, u8 EventName) {
 		pI2Cx_Handle->pI2Cx->CR1 |= (1 << I2C_CR1_STOP);
 	}
 }
-
-
-
