@@ -16,11 +16,7 @@ extern void usart_interrupt_rx(void);
 
 USARTx_Handle_t Usart1;
 //char *messages[3] = {"first message by stm", "second message by stm", "third message by stm"};
-char *messages[3] = {
-    "a",   // 13 chars + 5 spaces = 18
-    "a",
-	"a"// 18 chars
-};
+char *messages[3] = { "a", "a", "a" };
 char recieve_buffer[1024];
 __IO bool dataSent = false;
 __IO bool recieveCmplt = false;
