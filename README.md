@@ -19,10 +19,9 @@ This is a Bare-Metal, register level Board Support Package for the **STM32F407G-
 | Item | Purpose |
 |---|---|
 | STM32F407G-DISC1 | Target board |
-| BME280 breakout | Temperature / humidity sensor |
-| USB-to-TTL adapter | UART output on PC |
-| TXB0108 Logic Level Converter |  Low to High transmission safety |
-
+| Arduino UNO R4 WiFi | Other device for UART, SPI and I2C tests |
+| Logic level shifter | 3.3 V to 5 V signals |
+| BME280 breakout | Temperature and humidity sensor |
 
 
 
@@ -78,6 +77,7 @@ flowchart TD
 3. Include only one file with `main()` in the build. Exclude the others.
 4. Build with **Project > Build Project**.
 5. Connect the board by USB and click **Run** to flash it.
+6. For UART tests, connect the Arduino R4 and open its Serial Monitor.
 
 
 ## References Section
