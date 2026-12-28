@@ -62,6 +62,7 @@ flowchart TD
 │       └── gpio_test/    # KiCad project + gpio_test.svg
 ├── STM32F407VGTX_FLASH.ld
 └── STM32F407VGTX_RAM.ld
+```
 
 ## Tests
 
