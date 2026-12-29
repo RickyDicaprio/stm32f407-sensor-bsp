@@ -84,7 +84,9 @@ flowchart TD
 - **I2C (tests 010–013):** *(pending)*
 - **GPIO (tests 001–003):** *(pending)*
 
-![UART wiring](docs/schematics/uart_test/uart_test.png)
+<p align="center">
+  <img src="docs/schematics/uart_test/uart_test.png" alt="UART wiring" width="600">
+</p>
 
 ## Build and Flashing Instructions
 
