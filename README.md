@@ -79,10 +79,10 @@ flowchart TD
 
 ## Circuit Diagrams
 
-- **UART (tests 004, 005):** [View diagram](docs/schematics/uart_test/uart_test.svg): STM32F407 (`PA2`/`PA3`, `PB6`/`PB7`) ↔ level shifter ↔ Arduino UNO R4 WiFi (`D0`/`D1`)
-- **SPI (tests 006–009):** *(pending)*
-- **I2C (tests 010–013):** *(pending)*
-- **GPIO (tests 001–003):** *(pending)*
+- ✅ **UART (tests 004, 005):** [View diagram](docs/schematics/uart_test/uart_test.svg): STM32F407 (004: `PA2`/`PA3`, 005: `PB6`/`PB7`) ↔ level shifter ↔ Arduino UNO R4 WiFi (`D0`/`D1`)
+- 🚧 **SPI (tests 006–009):** pending
+- 🚧 **I2C (tests 010–013):** pending
+- 🚧 **GPIO (tests 001–003):** pending
 
 <p align="center">
   <img src="docs/schematics/uart_test/uart_test.png" alt="UART wiring" width="600">
