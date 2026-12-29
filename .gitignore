@@ -9,3 +9,8 @@ Release/
 *.d
 .metadata/
 .settings/
+*.kicad_prl
+*.lck
+*-backups/
+
+.history/
