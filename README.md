@@ -10,7 +10,7 @@ A bare-metal, register-level Board Support Package for the **STM32F407G-DISC1** 
 - [x] SPI driver
 - [x] USART driver
 - [x] I2C driver
-- [ ] BME280 sensor layer
+- [x] BME280 sensor layer
 - [ ] CI pipeline
 
 ## Hardware
